@@ -2,9 +2,11 @@
 
 **Вставь свои JSON-запросы и узнай, в каком байте умер твой кэш.**
 
-![demo](docs/demo.gif)
+![Пример отчёта: где обрывается префикс кэша](docs/screens/result-1280x800.png)
 
-Локальный диагностический инструмент для implicit / explicit context caching в Gemini и Vertex AI. Один статический бинарь, без телеметрии, без записи в ваш GCP-проект. Он только читает payload и считает.
+Локальный диагностический инструмент для implicit / explicit context caching в Gemini и Vertex AI. Работает на **уже снятых** JSON-запросах: без правок в коде приложения, без обязательного API-ключа, на любом языке. Один статический бинарь, без телеметрии, без записи в ваш GCP-проект.
+
+**SEO-гайд:** [Почему cachedContentTokenCount = 0 и где умирает префикс кэша](docs/why-gemini-cache-misses.md) · **Безопасность:** [SECURITY.md](SECURITY.md)
 
 ## Implicit vs explicit
 
