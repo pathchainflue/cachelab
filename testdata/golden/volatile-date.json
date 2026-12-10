@@ -40,7 +40,7 @@
     "currency": "USD",
     "pricesAsOf": "2026-12-09",
     "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-    "assumption": "дата/UUID в префиксе, частота не задана: принято day (h=996/1000). Укажите --volatile-every, если это не так; explicit-записей 720/мес, хранение 720 токено-часов; нет подтверждённой цены хранения, explicit-стоимость не считается: укажите --prices",
+    "assumption": "date/UUID in the prefix, frequency unset: assumed day (h=996/1000). Set --volatile-every if that is wrong; explicit writes 720/mo, storage 720 token-hours; no verified storage price, explicit cost is not computed: pass --prices",
     "range": {
       "worst": 70.04,
       "best": 22.60

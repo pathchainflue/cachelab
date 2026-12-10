@@ -1,10 +1,10 @@
 # cachelab
 
-**Вставь свои JSON-запросы и узнай, в каком байте умер твой кэш.**
+**Paste your JSON requests and see the byte where your Gemini cache dies.**
 
-![Пример отчёта: где обрывается префикс кэша](docs/screens/result-1280x800.png)
+![cachelab: English UI showing a date in the system prompt breaking the prefix cache](docs/screens/hero-en-1280x800.png)
 
-Локальный диагностический инструмент для implicit / explicit context caching в Gemini и Vertex AI. Работает на **уже снятых** JSON-запросах: без правок в коде приложения, без обязательного API-ключа, на любом языке. Один статический бинарь, без телеметрии, без записи в ваш GCP-проект.
+Local diagnostics for **implicit and explicit context caching** in Gemini and Vertex AI. Works on **already captured** JSON requests: no app-code changes, no required API key, any language. One static binary, no telemetry, nothing written to your GCP project.
 
 **Guide:** [Why cachedContentTokenCount is 0 — where the prefix cache dies](docs/why-gemini-cache-misses.md) · **Security:** [SECURITY.md](SECURITY.md)
 
@@ -12,61 +12,61 @@
 
 | | Implicit | Explicit |
 |---|---|---|
-| Включён | по умолчанию во всех проектах | вручную через API |
-| Скидка на чтение | Gemini 4+: 95%, Gemini 3 и 2.5: 90%, Gemini 2 и старше: 75% | та же, что у implicit для моделей, где explicit есть |
-| Хранение | бесплатно | платно за токен-час |
-| Запись | по цене обычного input | 1.0× (с 2027-01-12 для Gemini 4 Hydrogen/Neon — 1.25×) |
-| Время жизни | до 24 ч, чаще меньше | TTL, по умолчанию 60 минут, максимума нет |
-| Доступность | все поддерживаемые модели | **не у Gemini 4** (Hydrogen, Neon, Carbon, Argon) |
+| Enabled | default in all projects | opt-in via API |
+| Read discount | Gemini 4+: 95%, Gemini 3 and 2.5: 90%, Gemini 2 and older: 75% | same as implicit for models that have explicit |
+| Storage | free | billed per token-hour |
+| Writes | billed as normal input | 1.0× (from 2027-01-12, Gemini 4 Hydrogen/Neon — 1.25×) |
+| Lifetime | up to 24 h, often less | TTL you set, default 60 minutes, no maximum |
+| Availability | all supported models | **not on Gemini 4** (Hydrogen, Neon, Carbon, Argon) |
 
-Цифры сверены с [документацией кэша](https://docs.cloud.google.com/gemini/platform/models/capabilities/context-caching) и [прайсом](https://cloud.google.com/vertex-ai/generative-ai/pricing) на 2026-12-09. Если прайс в бинаре старше 90 дней, отчёт об этом скажет.
+Numbers checked against the [caching docs](https://docs.cloud.google.com/gemini/platform/models/capabilities/context-caching) and [pricing](https://cloud.google.com/vertex-ai/generative-ai/pricing) on 2026-12-09. If the prices inside the binary are older than 90 days, the report says so.
 
-## Почему explicit не даёт скидки
+## Why explicit is not a discount
 
-Скидка на *чтение* кэша одинаковая. Explicit покупает не экономию, а **детерминированность**: именованный кэш, TTL под вашим контролем, гарантированное попадание, когда вы ссылаетесь на ресурс. За это вы платите запись и хранение.
+The *read* discount is the same. Explicit buys **determinism**: a named cache, a TTL you control, a guaranteed hit when you reference the resource. You pay for writes and storage.
 
-Формула, которую печатает инструмент:
-
-```
-explicit выгоден, если  D · N · (1 − h)  >  W + s·H/p
-```
-
-Если implicit и так попадает, explicit вам навредит. Если префикс сломан датой в system prompt, explicit тоже не спасёт — вы будете писать новый кэш каждый день.
-
-## Безопасность ключа
-
-- Ключ живёт в памяти процесса. «Запомнить» — файл `0600` (Unix) или DPAPI-blob (Windows). В открытом виде на диск на Windows — никогда.
-- Ключ не попадает в логи, HTML, JSON, Markdown. Это проверяет тест.
-- Отчёт по умолчанию без текста промптов, только пути, смещения и короткие сниппеты. `--include-snippets` включает тексты и ставит предупреждение в шапку.
-- Офлайн (`cachelab`, `analyze`, `scenarios --offline`) не создаёт HTTP-клиент. Live ходит только на `generativelanguage.googleapis.com` и `*.aiplatform.googleapis.com`.
-- Инструмент не создаёт, не меняет и не удаляет `cachedContents` в вашем проекте.
-
-## Установка
-
-Скачайте архив с GitHub Releases и положите `cachelab` / `cachelab.exe` в PATH. Это и есть основной способ.
+Formula the tool prints:
 
 ```
-# winget (когда пакет опубликован)
+explicit is worth it if  D · N · (1 − h)  >  W + s·H/p
+```
+
+If implicit already hits, explicit hurts you. If a date in the system prompt breaks the prefix, explicit will not save you — you will rewrite the cache every day.
+
+## Key safety
+
+- The key lives in process memory. “Remember” is a `0600` file (Unix) or a DPAPI blob (Windows). Never plaintext on disk on Windows.
+- The key does not appear in logs, HTML, JSON, or Markdown. A test checks this.
+- The default report has no prompt text, only paths, offsets, and short snippets. `--include-snippets` includes texts and puts a warning in the header.
+- Offline (`cachelab`, `analyze`, `scenarios --offline`) does not create an HTTP client. Live talks only to `generativelanguage.googleapis.com` and `*.aiplatform.googleapis.com`.
+- The tool does not create, change, or delete `cachedContents` in your project.
+
+## Install
+
+Download an archive from [GitHub Releases](https://github.com/pathchainflue/cachelab/releases) and put `cachelab` / `cachelab.exe` on PATH. That is the main path.
+
+```
+# winget (when the package is published)
 winget install cachelab
 
-# brew (когда tap опубликован)
+# brew (when the tap is published)
 brew install cachelab
 
-# docker — опция, не требование
+# docker — optional, not required
 docker build -t cachelab .
 docker run --rm -p 127.0.0.1:0:0 cachelab --no-open
 ```
 
-Сборка из исходников:
+Build from source:
 
 ```
 CGO_ENABLED=0 go build -o cachelab .
 ```
 
-## Использование
+## Usage
 
 ```
-cachelab                                  # demo в браузере, офлайн
+cachelab                                  # browser demo, offline
 cachelab analyze req.jsonl
 cachelab analyze req.jsonl --json
 cachelab scenarios --offline
@@ -74,32 +74,32 @@ cachelab live --key-env GEMINI_API_KEY --model gemini-4-hydrogen req.jsonl
 cachelab live --sa creds.json --project p --location global req.jsonl
 ```
 
-Общие флаги: `--mode structural|raw`, `--segment-order system-first|contents-first|tools-last`, `--prices file.json`, `--out report.html`, `--max-cost-usd`, `--no-open`, `--include-snippets`, `--volatile-every request|hour|day|never`.
+Shared flags: `--mode structural|raw`, `--segment-order system-first|contents-first|tools-last`, `--prices file.json`, `--out report.html`, `--max-cost-usd`, `--no-open`, `--include-snippets`, `--volatile-every request|hour|day|never`.
 
-## Чего инструмент не знает
+## What the tool does not know
 
-- Офлайн-токены — оценка «4 символа ≈ 1 токен», ±15% (не-ASCII ±25%). Это не `countTokens`.
-- Частота летучего литерала (дата, UUID) по двум запросам не видна. Без `--volatile-every` инструмент ставит `day` только если литерал похож на дату/UUID, иначе `request`, и пишет это в `cost.assumption`. Диапазон worst/best всегда рядом. Если частота неизвестна — `h: null`, а не правдоподобный ноль.
-- Цены хранения explicit для Gemini 3.x в публичной таблице на 2026-12-09 не подтверждены (`storageVerified: false`). Сценарий `explicit` в этом случае **не считается**, вместо нуля — «укажите `--prices`».
-- Один запрос не доказывает стабильность префикса (`kind: insufficient_data`).
-- `structural` игнорирует пробелы; кэш Gemini — нет. Для байтов используйте `--mode raw`.
+- Offline tokens are a “4 characters ≈ 1 token” estimate, ±15% (non-ASCII ±25%). This is not `countTokens`.
+- How often a volatile literal (date, UUID) changes is not visible from two requests. Without `--volatile-every` the tool uses `day` only if the literal looks like a date/UUID, otherwise `request`, and writes that in `cost.assumption`. Worst/best sit next to it. If frequency is unknown — `h: null`, not a plausible zero.
+- Explicit storage prices for Gemini 3.x are not confirmed in the public table as of 2026-12-09 (`storageVerified: false`). The `explicit` scenario is **not computed** in that case — you get “pass `--prices`”, not a zero.
+- One request does not prove prefix stability (`kind: insufficient_data`).
+- `structural` ignores whitespace; Gemini’s cache does not. For bytes use `--mode raw`.
 
-Бросьте JSONL двух последовательных `generateContent` тел в окно. Полоса сегментов покажет, где префикс ещё зелёный и с какого байта всё красное.
+Drop a JSONL of two consecutive `generateContent` bodies into the window. The segment strip shows where the prefix is still green and from which byte everything is red.
 
-## Для мейнтейнеров
+## For maintainers
 
-Фикстуры `testdata/*.jsonl` (кроме `below-minimum` и `tiny/`) генерируются скриптом `testdata/gen.py`. Нужен Python 3:
+Fixtures `testdata/*.jsonl` (except `below-minimum` and `tiny/`) are generated by `testdata/gen.py`. Python 3 is required:
 
 ```
 python testdata/gen.py
 ```
 
-Это не зависимость бинаря: пользователю Python не нужен. Golden-снимки обновляются так:
+That is not a binary dependency: users do not need Python. Golden snapshots update with:
 
 ```
 go test ./internal/analyze -update
 ```
 
-## Лицензия
+## License
 
-MIT. См. `DECISIONS.md` про расхождения с документацией и про то, что инструмент сознательно не врёт.
+MIT. See `DECISIONS.md` for disagreements with the docs and for cases where the tool deliberately refuses to guess.

@@ -40,7 +40,7 @@
     "currency": "USD",
     "pricesAsOf": "2026-12-09",
     "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-    "assumption": "один запрос: денежные сценарии кэша не считаются, только no-cache как справка",
+    "assumption": "one request: cache money scenarios are not computed, only no-cache as a baseline",
     "scenarios": [
       {
         "name": "no-cache",

@@ -63,7 +63,7 @@ type hitModel struct {
 }
 
 func writesStorageText(writes, storageHours int64) string {
-	return fmt.Sprintf("explicit-записей %d/мес, хранение %d токено-часов", writes, storageHours)
+	return fmt.Sprintf("explicit writes %d/mo, storage %d token-hours", writes, storageHours)
 }
 
 // cacheLife: a cache entry lives min(keyLifetime, ttlHours).
@@ -165,33 +165,33 @@ func resolveHit(d diff.Result, opt Options) hitModel {
 
 	switch m.Every {
 	case "request":
-		m.Assumption = "каждый запрос: новый ключ (--volatile-every=request); h=0; " + ws
+		m.Assumption = "every request: new key (--volatile-every=request); h=0; " + ws
 	case "hour":
 		per := n / monthHours
 		if per < 1 {
 			per = 1
 		}
-		m.Assumption = fmt.Sprintf("ключ меняется раз в час: ~%d запросов на ключ, h=%d/1000; %s", per, m.Milli, ws)
+		m.Assumption = fmt.Sprintf("key changes once an hour: ~%d requests per key, h=%d/1000; %s", per, m.Milli, ws)
 	case "day":
 		per := n / monthDays
 		if per < 1 {
 			per = 1
 		}
-		m.Assumption = fmt.Sprintf("ключ меняется раз в сутки: ~%d запросов на ключ, h=%d/1000; %s", per, m.Milli, ws)
+		m.Assumption = fmt.Sprintf("key changes once a day: ~%d requests per key, h=%d/1000; %s", per, m.Milli, ws)
 	case "never":
-		m.Assumption = "литерал стабилен всё окно (--volatile-every=never); h=1; " + ws
+		m.Assumption = "literal is stable for the whole window (--volatile-every=never); h=1; " + ws
 	default:
-		m.Assumption = "неизвестно; укажите --volatile-every=request|hour|day|never; " + ws
+		m.Assumption = "unknown; set --volatile-every=request|hour|day|never; " + ws
 	}
 
 	if auto && m.Every == "never" && !d.Diverged {
-		m.Assumption = "префикс в выборке стабилен: hit rate ≈ 1; " + ws
+		m.Assumption = "prefix is stable in this sample: hit rate ≈ 1; " + ws
 	}
 	if auto && m.Every == "day" {
-		m.Assumption = fmt.Sprintf("дата/UUID в префиксе, частота не задана: принято day (h=%d/1000). Укажите --volatile-every, если это не так; %s", m.Milli, ws)
+		m.Assumption = fmt.Sprintf("date/UUID in the prefix, frequency unset: assumed day (h=%d/1000). Set --volatile-every if that is wrong; %s", m.Milli, ws)
 	}
 	if auto && m.Every == "request" && d.Diverged {
-		m.Assumption = fmt.Sprintf("префикс расходится (%s); частота не задана: принято request, h=0. Укажите --volatile-every, если ключ живёт дольше одного запроса; %s", d.Kind, ws)
+		m.Assumption = fmt.Sprintf("prefix diverges (%s); frequency unset: assumed request, h=0. Set --volatile-every if the key lives longer than one request; %s", d.Kind, ws)
 	}
 	return m
 }
@@ -235,7 +235,7 @@ func computeCost(d diff.Result, info models.Info, pr prices.Resolved, opt Option
 
 	if d.Kind == diff.KindInsufficientData {
 		p := monthlyPair(pr, stable, vol, n, 0)
-		c.Assumption = "один запрос: денежные сценарии кэша не считаются, только no-cache как справка"
+		c.Assumption = "one request: cache money scenarios are not computed, only no-cache as a baseline"
 		c.Scenarios = []report.CostScenario{
 			{Name: "no-cache", MonthlyUSD: jsonNumber(p.noCache.JSONNumber2())},
 		}
@@ -285,7 +285,7 @@ func computeCost(d diff.Result, info models.Info, pr prices.Resolved, opt Option
 
 	if info.ExplicitSupported {
 		if !pr.StorageVerified {
-			c.Assumption += "; нет подтверждённой цены хранения, explicit-стоимость не считается: укажите --prices"
+			c.Assumption += "; no verified storage price, explicit cost is not computed: pass --prices"
 		} else {
 			exp := explicitMonthly(pr, stable, vol, n, effMilli, writes, life)
 			c.Scenarios = append(c.Scenarios, report.CostScenario{

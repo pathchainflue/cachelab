@@ -40,7 +40,7 @@
     "currency": "USD",
     "pricesAsOf": "2026-12-09",
     "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-    "assumption": "префикс расходится (mid_conversation_system); частота не задана: принято request, h=0. Укажите --volatile-every, если ключ живёт дольше одного запроса; explicit-записей 10000/мес, хранение 10000 токено-часов; нет подтверждённой цены хранения, explicit-стоимость не считается: укажите --prices",
+    "assumption": "prefix diverges (mid_conversation_system); frequency unset: assumed request, h=0. Set --volatile-every if the key lives longer than one request; explicit writes 10000/mo, storage 10000 token-hours; no verified storage price, explicit cost is not computed: pass --prices",
     "range": {
       "worst": 70.25,
       "best": 8.27

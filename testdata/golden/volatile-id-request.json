@@ -40,7 +40,7 @@
     "currency": "USD",
     "pricesAsOf": "2026-12-09",
     "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-    "assumption": "каждый запрос: новый ключ (--volatile-every=request); h=0; explicit-записей 10000/мес, хранение 10000 токено-часов; нет подтверждённой цены хранения, explicit-стоимость не считается: укажите --prices",
+    "assumption": "every request: new key (--volatile-every=request); h=0; explicit writes 10000/mo, storage 10000 token-hours; no verified storage price, explicit cost is not computed: pass --prices",
     "range": {
       "worst": 70.10,
       "best": 22.61

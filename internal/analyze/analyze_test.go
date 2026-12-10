@@ -353,7 +353,7 @@ func TestP0_2_AutoDaySnippetAndHit(t *testing.T) {
 	if !strings.Contains(rep.Divergence.Snippet.After, "2026-12-10") {
 		t.Fatalf("after=%q", rep.Divergence.Snippet.After)
 	}
-	if !strings.Contains(rep.Cost.Assumption, "принято day") {
+	if !strings.Contains(rep.Cost.Assumption, "assumed day") {
 		t.Fatalf("assumption=%s", rep.Cost.Assumption)
 	}
 	h := parseHit(t, rep, "implicit")
@@ -427,7 +427,7 @@ func TestP0_4_TTLWritesAndStorage(t *testing.T) {
 		label string
 		rep   report.Report
 	}{{"day1", day1}, {"day24", day24}, {"hour1", hour1}, {"hour24", hour24}} {
-		if !strings.Contains(rec.rep.Cost.Assumption, "токено-час") {
+		if !strings.Contains(rec.rep.Cost.Assumption, "token-hour") {
 			t.Fatalf("%s assumption missing token-hour units: %s", rec.label, rec.rep.Cost.Assumption)
 		}
 	}

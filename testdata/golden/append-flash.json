@@ -40,7 +40,7 @@
     "currency": "USD",
     "pricesAsOf": "2026-12-09",
     "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-    "assumption": "префикс в выборке стабилен: hit rate ≈ 1; explicit-записей 720/мес, хранение 720 токено-часов; нет подтверждённой цены хранения, explicit-стоимость не считается: укажите --prices",
+    "assumption": "prefix is stable in this sample: hit rate ≈ 1; explicit writes 720/mo, storage 720 token-hours; no verified storage price, explicit cost is not computed: pass --prices",
     "range": {
       "worst": 70.24,
       "best": 7.02
