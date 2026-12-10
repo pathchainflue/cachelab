@@ -6,7 +6,15 @@
 
 Local diagnostics for **implicit and explicit context caching** in Gemini and Vertex AI. Works on **already captured** JSON requests: no app-code changes, no required API key, any language. One static binary, no telemetry, nothing written to your GCP project.
 
-**Guide:** [Why cachedContentTokenCount is 0 — where the prefix cache dies](docs/why-gemini-cache-misses.md) · **Security:** [SECURITY.md](SECURITY.md)
+**Guide:** [Why is cachedContentTokenCount 0?](docs/why-gemini-cache-misses.md) · **Security:** [SECURITY.md](SECURITY.md)
+
+People land here from these questions — each one is a section in the guide:
+
+- [Why is cachedContentTokenCount 0?](docs/why-gemini-cache-misses.md#why-is-cachedcontenttokencount-0)
+- [Cache hit rate drops after one system message](docs/why-gemini-cache-misses.md#cache-hit-rate-drops-after-one-system-message)
+- [How much does a date in the system prompt cost?](docs/why-gemini-cache-misses.md#how-much-does-a-date-in-the-system-prompt-cost)
+- [Gemini 4: implicit caching is on by default. Why is my bill unchanged?](docs/why-gemini-cache-misses.md#gemini-4-implicit-caching-is-on-by-default-why-is-my-bill-unchanged)
+- [Why explicit caching is not a discount](docs/why-gemini-cache-misses.md#why-explicit-caching-is-not-a-discount)
 
 ## Implicit vs explicit
 
@@ -21,7 +29,7 @@ Local diagnostics for **implicit and explicit context caching** in Gemini and Ve
 
 Numbers checked against the [caching docs](https://docs.cloud.google.com/gemini/platform/models/capabilities/context-caching) and [pricing](https://cloud.google.com/vertex-ai/generative-ai/pricing) on 2026-12-09. If the prices inside the binary are older than 90 days, the report says so.
 
-## Why explicit is not a discount
+## Why explicit caching is not a discount
 
 The *read* discount is the same. Explicit buys **determinism**: a named cache, a TTL you control, a guaranteed hit when you reference the resource. You pay for writes and storage.
 
@@ -112,4 +120,4 @@ MIT. See `DECISIONS.md` for disagreements with the docs and for cases where the 
 
 `gemini` · `vertex-ai` · `google-gemini` · `gemini-api` · `gemini-4` · `context-caching` · `prompt-caching` · `implicit-caching` · `explicit-caching` · `prefix-cache` · `cache-miss` · `cachedContentTokenCount` · `cache-hit-rate` · `system-prompt` · `llm-cost` · `token-cost` · `llmops` · `ai-observability` · `generative-ai` · `google-cloud` · `golang` · `cli`
 
-**Find us with:** why is cachedContentTokenCount 0 · gemini context caching not working · vertex ai cache hit rate drops · implicit caching gemini 4 bill unchanged · explicit caching not a discount · date in system prompt kills cache
+**Find us with:** Why is cachedContentTokenCount 0? · Cache hit rate drops after one system message · How much does a date in the system prompt cost? · Gemini 4: implicit caching is on by default. Why is my bill unchanged? · Why explicit caching is not a discount
