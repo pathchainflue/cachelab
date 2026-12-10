@@ -1,24 +1,24 @@
-# Почему `cachedContentTokenCount` равен нулю: где умирает префикс-кэш Gemini и Vertex AI
+# Why `cachedContentTokenCount` is zero: the byte where Gemini and Vertex AI prefix cache dies
 
-**cachelab** — локальный офлайн-инструмент, который сравнивает два соседних JSON-тела `generateContent`, находит **первый байт расхождения** и объясняет, почему implicit или explicit context caching не срабатывает.
+**cachelab** is a local offline tool that compares two consecutive `generateContent` JSON bodies, finds the **first differing byte**, and explains why implicit or explicit context caching missed.
 
-- Репозиторий: [github.com/pathchainflue/cachelab](https://github.com/pathchainflue/cachelab)
-- Установка: [Releases](https://github.com/pathchainflue/cachelab/releases) (бинарь без Go и без облака)
+- Repository: [github.com/pathchainflue/cachelab](https://github.com/pathchainflue/cachelab)
+- Install: [Releases](https://github.com/pathchainflue/cachelab/releases) (static binary, no Go toolchain, no cloud project)
 
 ---
 
-## Симптом: в логах кэш «есть», в счёте — как будто его нет
+## Symptom: logs say the cache is on, the bill says it is not
 
-Типичная картина в Gemini API и Vertex AI:
+Typical Gemini API and Vertex AI picture:
 
-- `cachedContentTokenCount: 0` при каждом запросе;
-- счёт за input-токены не падает, хотя system prompt и tools не менялись;
-- после включения **explicit caching** экономии нет, зато появляются плата за запись и хранение;
-- в **Gemini 4** explicit caching недоступен — остаётся только implicit, и он тоже промахивается.
+- `cachedContentTokenCount: 0` on every request;
+- input-token spend does not drop even though the system prompt and tools “did not change”;
+- after you turn on **explicit caching**, there is no savings — only write and storage charges;
+- on **Gemini 4**, explicit caching is not available, so you are stuck with implicit, and that misses too.
 
-Причина почти никогда не в «кэш выключен». Чаще префикс **ломается в середине payload**: другой порядок полей, пробел, дата в system message, новый tool call в истории, UUID в шаблоне.
+The cache is almost never “off”. The prefix usually **breaks in the middle of the payload**: field order, a space, a date in the system message, a new tool call in history, a UUID in a template.
 
-Поисковые запросы, под которые написана эта страница:
+Search queries this page is written for:
 
 - why is cachedContentTokenCount 0 gemini
 - gemini context caching not working
@@ -28,113 +28,113 @@
 
 ---
 
-## Проверка за 30 секунд без установки
+## A 30-second check with no install
 
-Снимите **два подряд идущих** полных тела запроса (`generateContent`) в JSON или JSONL. Сравните **побайтово** (не «похоже по смыслу»).
+Capture **two back-to-back** full `generateContent` request bodies as JSON or JSONL. Compare them **byte-for-byte** (not “same meaning”).
 
-1. Если первое расхождение **внутри `contents[i]`** — кэш убивает **история диалога** (новое сообщение, изменённый tool result, другой порядок сообщений).
-2. Если расхождение **до `contents`** — смотрите `systemInstruction`, `tools`, порядок ключей и пробелы в JSON.
-3. Если в system prompt есть **текущая дата, время, UUID, session id** — префикс меняется каждый запрос или каждый час. Implicit TTL до 24 часов вам не поможет стабильно попадать.
+1. If the first mismatch is **inside `contents[i]`**, the **conversation history** is killing the cache (a new message, a changed tool result, a different message order).
+2. If the mismatch is **before `contents`**, look at `systemInstruction`, `tools`, JSON key order, and whitespace.
+3. If the system prompt contains **today’s date, time, a UUID, or a session id**, the prefix changes every request or every hour. An implicit TTL of up to 24 hours will not give you a stable hit.
 
-cachelab автоматизирует то же самое: цветная полоса сегментов, смещение в байтах и символах, оценка стоимости implicit vs explicit (с явными допущениями).
+cachelab automates the same check: a colored segment strip, offsets in bytes and characters, and an implicit vs explicit cost estimate with explicit assumptions.
 
 ```text
 cachelab analyze requests.jsonl
 cachelab analyze requests.jsonl --mode raw --json
 ```
 
-Режим `--mode raw` важен: Gemini считает кэш по **сырым байтам**, а не по «структурно одинаковому» JSON.
+`--mode raw` matters: Gemini caches **raw bytes**, not “structurally equivalent” JSON.
 
 ---
 
-## Implicit vs explicit: почему explicit — не «скидка»
+## Implicit vs explicit: explicit is not a discount
 
 | | Implicit | Explicit |
 |---|---|---|
-| Включение | по умолчанию | через API / cachedContents |
-| Скидка на **чтение** кэша | 75–95% в зависимости от поколения модели | та же, что implicit |
-| Хранение | бесплатно | платно (токен-час) |
-| TTL | до ~24 ч, не гарантирован | задаёте вы |
-| Gemini 4 (Hydrogen, Neon, …) | да | **нет** |
+| How it turns on | default | API / `cachedContents` |
+| Discount on cache **reads** | 75–95% depending on model generation | same as implicit |
+| Storage | free | billed (token-hour) |
+| TTL | up to ~24 h, not guaranteed | you set it |
+| Gemini 4 (Hydrogen, Neon, …) | yes | **no** |
 
-Скидка на чтение одинакова. Explicit покупает **предсказуемость**: именованный кэш, TTL, гарантированное попадание по ссылке на ресурс. Если implicit уже попадает, explicit **увеличит** счёт. Если префикс сломан датой в system prompt, explicit заставит вас **перезаписывать кэш** снова и снова.
+The read discount is the same. Explicit buys **determinism**: a named cache, a TTL you control, a guaranteed hit when you reference the resource. If implicit already hits, explicit **raises** the bill. If a date in the system prompt breaks the prefix, explicit will make you **rewrite the cache** over and over.
 
-Упрощённая формула, которую показывает cachelab:
+Simplified formula that cachelab prints:
 
 ```text
-explicit выгоден, если  D · N · (1 − h)  >  W + s·H/p
+explicit is worth it if  D · N · (1 − h)  >  W + s·H/p
 ```
 
-где `h` — доля попаданий implicit, `W` и хранение — стоимость explicit, `D` и `N` — ваш трафик. Один запрос не доказывает стабильный `h`; инструмент помечает такие случаи как `insufficient_data`.
+`h` is the implicit hit rate; `W` and storage are explicit costs; `D` and `N` are your traffic. One request does not prove a stable `h`; the tool labels those cases `insufficient_data`.
 
 ---
 
-## Частые поломки префикса (реальные классы багов)
+## Common prefix breaks (real bug classes)
 
-### 1. System message не в начале сериализации
+### 1. System message is not first in serialization
 
-Некоторые SDK и прокси кладут `messages` раньше `system` / `tools`. Для API это **другой префикс**, кэш промахивается при каждом вызове, хотя «логически» system тот же.
+Some SDKs and proxies emit `messages` before `system` / `tools`. To the API that is a **different prefix**. The cache misses on every call even though the system text is “the same”.
 
-### 2. Напоминание агенту на каждом шаге
+### 2. An agent reminder on every turn
 
-Добавление одной строки в середину `contents` обнуляет общий префикс для всех последующих токенов. В логах это выглядит как «кэш включён, hit rate 3%».
+Inserting one extra line in the middle of `contents` zeros the shared prefix for every token after it. In logs this looks like “cache enabled, 3% hit rate”.
 
-### 3. Дата или UUID в system prompt
+### 3. Date or UUID in the system prompt
 
-`Today's date is 2026-12-10` — классический летучий литерал. Без фиксации префикса вы платите полный input снова. cachelab помечает такие фрагменты и считает worst/best по `--volatile-every request|hour|day`.
+`Today's date is 2026-12-10` is a classic volatile literal. Without a stable prefix you pay full input again. cachelab flags those fragments and computes worst/best using `--volatile-every request|hour|day`.
 
-### 4. Пробелы и порядок ключей
+### 4. Whitespace and key order
 
-`--mode structural` в cachelab игнорирует незначимые пробелы; **кэш Gemini — нет**. Для продакшена всегда проверяйте `raw`.
+cachelab `--mode structural` ignores insignificant whitespace; **Gemini’s cache does not**. For production always check `raw`.
 
-### 5. Gemini 4 только implicit
+### 5. Gemini 4 is implicit-only
 
-Если вы мигрировали на Gemini 4 и ждали explicit cachedContents — их нет. Нужно чинить префикс под implicit, а не покупать то, что API не предлагает.
-
----
-
-## Безопасность для корпоративного использования
-
-- Ключ API **не уходит** в отчёты HTML/JSON/Markdown (покрыто тестами).
-- Офлайн-режимы **не открывают** HTTP-клиент.
-- Live ходит только на `generativelanguage.googleapis.com` и `*.aiplatform.googleapis.com`.
-- Инструмент **не создаёт и не удаляет** `cachedContents` в вашем GCP-проекте — только диагностика по снятым payload.
-
-Подробнее: [SECURITY.md](../SECURITY.md) в корне репозитория.
+If you migrated to Gemini 4 expecting explicit `cachedContents`, they are not there. Fix the prefix for implicit instead of buying something the API does not offer.
 
 ---
 
-## Чего cachelab намеренно не обещает
+## Security for corporate use
 
-- Офлайн-оценка токенов: ~4 символа на токен, погрешность ±15% (не-ASCII ±25%). Это не замена `countTokens`.
-- Цены хранения explicit для части моделей Gemini 3.x могут быть не подтверждены в публичном прайсе — сценарий явно помечается в отчёте.
-- Один JSONL из двух запросов не доказывает долгосрочный hit rate.
+- API keys **do not appear** in HTML / JSON / Markdown reports (covered by tests).
+- Offline modes **do not open** an HTTP client.
+- Live talks only to `generativelanguage.googleapis.com` and `*.aiplatform.googleapis.com`.
+- The tool **does not create or delete** `cachedContents` in your GCP project — it only diagnoses captured payloads.
 
-Честные ограничения в README — часть доверия. Инструмент не рисует «экономию 90%», если данных недостаточно.
+Details: [SECURITY.md](../SECURITY.md) in the repository root.
 
 ---
 
-## Быстрый старт
+## What cachelab deliberately does not promise
+
+- Offline token estimate: ~4 characters per token, ±15% (non-ASCII ±25%). This is not `countTokens`.
+- Explicit storage prices for some Gemini 3.x models may be unverified in the public table — the report flags that instead of inventing a number.
+- A JSONL of two requests does not prove a long-term hit rate.
+
+Honest limits in the README are part of trust. The tool will not print “90% savings” when the data is not there.
+
+---
+
+## Quick start
 
 ```text
-# демо в браузере, без сети
+# browser demo, offline
 cachelab
 
-# два запроса в JSONL
+# two requests in JSONL
 cachelab analyze my-requests.jsonl --out report.html
 
-# live против API (опционально)
+# live against the API (optional)
 cachelab live --key-env GEMINI_API_KEY --model gemini-2.5-flash my-requests.jsonl
 ```
 
-Скачайте бинарь для Windows, Linux или macOS на [странице релизов](https://github.com/pathchainflue/cachelab/releases).
+Download the Windows, Linux, or macOS binary from [Releases](https://github.com/pathchainflue/cachelab/releases).
 
 ---
 
-## Связанные материалы
+## Related
 
-- [Документация Google: context caching](https://cloud.google.com/vertex-ai/generative-ai/docs/context-cache/context-cache-overview)
-- [Прайс Vertex AI](https://cloud.google.com/vertex-ai/generative-ai/pricing)
-- Исходный код и CI: [pathchainflue/cachelab](https://github.com/pathchainflue/cachelab)
+- [Google docs: context caching](https://cloud.google.com/vertex-ai/generative-ai/docs/context-cache/context-cache-overview)
+- [Vertex AI pricing](https://cloud.google.com/vertex-ai/generative-ai/pricing)
+- Source and CI: [pathchainflue/cachelab](https://github.com/pathchainflue/cachelab)
 
-*Обновлено: 2026-12-10. Цифры скидок и доступность explicit сверяйте с актуальной документацией Google — cachelab вшивает прайс в `prices.json` и предупреждает, если ему больше 90 дней.*
+*Updated 2026-12-10. Recheck discount rates and explicit availability against current Google docs — cachelab embeds prices in `prices.json` and warns if they are older than 90 days.*

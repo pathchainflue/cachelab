@@ -6,7 +6,7 @@
 
 Локальный диагностический инструмент для implicit / explicit context caching в Gemini и Vertex AI. Работает на **уже снятых** JSON-запросах: без правок в коде приложения, без обязательного API-ключа, на любом языке. Один статический бинарь, без телеметрии, без записи в ваш GCP-проект.
 
-**SEO-гайд:** [Почему cachedContentTokenCount = 0 и где умирает префикс кэша](docs/why-gemini-cache-misses.md) · **Безопасность:** [SECURITY.md](SECURITY.md)
+**Guide:** [Why cachedContentTokenCount is 0 — where the prefix cache dies](docs/why-gemini-cache-misses.md) · **Security:** [SECURITY.md](SECURITY.md)
 
 ## Implicit vs explicit
 
