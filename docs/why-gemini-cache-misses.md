@@ -138,3 +138,11 @@ Download the Windows, Linux, or macOS binary from [Releases](https://github.com/
 - Source and CI: [pathchainflue/cachelab](https://github.com/pathchainflue/cachelab)
 
 *Updated 2026-12-10. Recheck discount rates and explicit availability against current Google docs — cachelab embeds prices in `prices.json` and warns if they are older than 90 days.*
+
+---
+
+## Tags
+
+`gemini` · `vertex-ai` · `google-gemini` · `gemini-api` · `gemini-4` · `context-caching` · `prompt-caching` · `implicit-caching` · `explicit-caching` · `prefix-cache` · `cache-miss` · `cachedContentTokenCount` · `cache-hit-rate` · `system-prompt` · `volatile-prefix` · `llm-cost` · `token-cost` · `llmops` · `ai-observability` · `generative-ai` · `google-cloud` · `vertex-ai-pricing` · `golang` · `cli` · `offline-diagnostics`
+
+**Search phrases:** why is cachedContentTokenCount 0 · gemini context caching not working · vertex ai cache hit rate drops · implicit caching gemini 4 bill unchanged · explicit caching not a discount · date in system prompt kills cache · tools after contents cache miss · key reorder json prefix cache

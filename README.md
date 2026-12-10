@@ -103,3 +103,11 @@ go test ./internal/analyze -update
 ## License
 
 MIT. See `DECISIONS.md` for disagreements with the docs and for cases where the tool deliberately refuses to guess.
+
+---
+
+## Tags
+
+`gemini` · `vertex-ai` · `google-gemini` · `gemini-api` · `gemini-4` · `context-caching` · `prompt-caching` · `implicit-caching` · `explicit-caching` · `prefix-cache` · `cache-miss` · `cachedContentTokenCount` · `cache-hit-rate` · `system-prompt` · `llm-cost` · `token-cost` · `llmops` · `ai-observability` · `generative-ai` · `google-cloud` · `golang` · `cli`
+
+**Find us with:** why is cachedContentTokenCount 0 · gemini context caching not working · vertex ai cache hit rate drops · implicit caching gemini 4 bill unchanged · explicit caching not a discount · date in system prompt kills cache
