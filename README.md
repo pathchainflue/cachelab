@@ -43,7 +43,9 @@ If implicit already hits, explicit hurts you. If a date in the system prompt bre
 
 ## Install
 
-Download an archive from [GitHub Releases](https://github.com/pathchainflue/cachelab/releases) and put `cachelab` / `cachelab.exe` on PATH. That is the main path.
+**Windows (amd64)** is available now: download `cachelab_0.1.0_windows_amd64.zip` from [GitHub Releases](https://github.com/pathchainflue/cachelab/releases), unzip, and put `cachelab.exe` on PATH.
+
+**macOS and Linux builds are in development.** Native binaries for those platforms are coming; this repo is the source of truth while those packages are unfinished. You can already compile from source on macOS/Linux with Go (`CGO_ENABLED=0 go build -o cachelab .`).
 
 ```
 # winget (when the package is published)

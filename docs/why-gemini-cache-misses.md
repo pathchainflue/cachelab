@@ -127,7 +127,7 @@ cachelab analyze my-requests.jsonl --out report.html
 cachelab live --key-env GEMINI_API_KEY --model gemini-2.5-flash my-requests.jsonl
 ```
 
-Download the Windows, Linux, or macOS binary from [Releases](https://github.com/pathchainflue/cachelab/releases).
+Download the **Windows** binary from [Releases](https://github.com/pathchainflue/cachelab/releases). **macOS and Linux builds are in development**; until those packages ship, build from source with Go.
 
 ---
 
