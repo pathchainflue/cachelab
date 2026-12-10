@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T12:00:00Z",
+  "tool": {
+    "name": "cachelab",
+    "version": "0.1.0"
+  },
+  "input": {
+    "requests": 2,
+    "model": "gemini-3.8-flash",
+    "mode": "structural",
+    "segmentOrder": "system-first"
+  },
+  "tokens": {
+    "source": "estimated",
+    "coefficient": 4,
+    "errorMarginPct": 15
+  },
+  "prefix": {
+    "stableTokens": 7029,
+    "volatileTokens": 2310,
+    "stableRatio": 0.7526501766784452,
+    "basis": "segments"
+  },
+  "divergence": {
+    "diverged": true,
+    "kind": "volatile_literal_in_prefix",
+    "path": "systemInstruction.parts[0].text",
+    "offset": 28139,
+    "offsetA": 28139,
+    "offsetB": 28139,
+    "offsetChars": 28139,
+    "explanation": "В префиксе стоит текущая дата, ID или другой одноразовый литерал: он меняется между вызовами и обнуляет кэш."
+  },
+  "thresholds": {
+    "minimumTokens": 6144,
+    "passes": true
+  },
+  "cost": {
+    "currency": "USD",
+    "pricesAsOf": "2026-12-09",
+    "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+    "assumption": "дата/UUID в префиксе, частота не задана: принято day (h=996/1000). Укажите --volatile-every, если это не так; explicit-записей 720/мес, хранение 720 токено-часов; нет подтверждённой цены хранения, explicit-стоимость не считается: укажите --prices",
+    "range": {
+      "worst": 70.04,
+      "best": 22.60
+    },
+    "explicitWrites": 720,
+    "scenarios": [
+      {
+        "name": "no-cache",
+        "monthlyUsd": 70.04
+      },
+      {
+        "name": "implicit",
+        "monthlyUsd": 22.79,
+        "assumedHitRate": 0.996
+      }
+    ]
+  },
+  "explicitVerdict": {
+    "recommended": false,
+    "reason": "сначала почините префикс (volatile_literal_in_prefix). Explicit не спасёт: каждый уникальный ключ требует своей записи.",
+    "breakEvenRequests": null
+  },
+  "warnings": [
+    "7 029 ±15% токенов: около порога 6144, активация не гарантирована",
+    "в префиксе дата или ID: hit rate зависит от --volatile-every, не от доли стабильных токенов"
+  ],
+  "formula": "explicit выгоден, если D·N·(1−h) > W + s·H/p",
+  "segments": [
+    {
+      "name": "systemInstruction (stable)",
+      "path": "systemInstruction",
+      "offset": 21,
+      "tokens": 7029,
+      "stable": true
+    },
+    {
+      "name": "systemInstruction",
+      "path": "systemInstruction",
+      "offset": 28139,
+      "tokens": 1029,
+      "stable": false
+    },
+    {
+      "name": "tools",
+      "path": "tools",
+      "offset": 32262,
+      "tokens": 1060,
+      "stable": false
+    },
+    {
+      "name": "contents[0]",
+      "path": "contents[0]",
+      "offset": 36516,
+      "tokens": 29,
+      "stable": false
+    },
+    {
+      "name": "contents[1]",
+      "path": "contents[1]",
+      "offset": 36636,
+      "tokens": 22,
+      "stable": false
+    },
+    {
+      "name": "contents[2]",
+      "path": "contents[2]",
+      "offset": 36725,
+      "tokens": 24,
+      "stable": false
+    },
+    {
+      "name": "contents[3]",
+      "path": "contents[3]",
+      "offset": 36823,
+      "tokens": 24,
+      "stable": false
+    },
+    {
+      "name": "contents[4]",
+      "path": "contents[4]",
+      "offset": 36923,
+      "tokens": 26,
+      "stable": false
+    },
+    {
+      "name": "contents[5]",
+      "path": "contents[5]",
+      "offset": 37030,
+      "tokens": 17,
+      "stable": false
+    },
+    {
+      "name": "contents[6]",
+      "path": "contents[6]",
+      "offset": 37100,
+      "tokens": 21,
+      "stable": false
+    },
+    {
+      "name": "contents[7]",
+      "path": "contents[7]",
+      "offset": 37185,
+      "tokens": 20,
+      "stable": false
+    },
+    {
+      "name": "contents[8]",
+      "path": "contents[8]",
+      "offset": 37266,
+      "tokens": 17,
+      "stable": false
+    },
+    {
+      "name": "contents[9]",
+      "path": "contents[9]",
+      "offset": 37338,
+      "tokens": 21,
+      "stable": false
+    }
+  ],
+  "physicalOrder": [
+    "systemInstruction",
+    "tools",
+    "contents"
+  ]
+}

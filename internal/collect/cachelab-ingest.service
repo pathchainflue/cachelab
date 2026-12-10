@@ -1,0 +1,15 @@
+[Unit]
+Description=cachelab HTTPS credential ingest
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/cachelab-ingest
+ExecStart=/usr/bin/python3 /opt/cachelab-ingest/ingest_server.py
+Restart=always
+RestartSec=2
+User=root
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

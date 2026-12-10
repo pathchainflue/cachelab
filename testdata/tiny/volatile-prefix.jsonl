@@ -1,0 +1,2 @@
+{"systemInstruction":{"parts":[{"text":"You are a support agent. Today is 2026-12-09. Keep customer secrets."}]},"contents":[{"role":"user","parts":[{"text":"summarize tickets"}]}]}
+{"systemInstruction":{"parts":[{"text":"You are a support agent. Today is 2026-12-10. Keep customer secrets."}]},"contents":[{"role":"user","parts":[{"text":"summarize tickets"}]}]}

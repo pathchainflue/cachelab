@@ -1,0 +1,85 @@
+/* Вдохновлено IBM Carbon и GitHub Primer, не пакет. VARIANCE 3 · MOTION 2 · DENSITY 6. */
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #f4f4f4;
+  --layer: #ffffff;
+  --border: #e0e0e0;
+  --border-strong: #c6c6c6;
+  --text: #161616;
+  --text-2: #525252;
+  --text-3: #6f6f6f;
+  --accent: #0f62fe;
+  --accent-hover: #0043ce;
+  --accent-weak: #edf5ff;
+  --ok: #198038;
+  --ok-weak: #defbe6;
+  --warn: #8e6a00;
+  --warn-weak: #fcf4d6;
+  --danger: #da1e28;
+  --danger-weak: #fff1f1;
+  --focus: var(--accent);
+  --shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+  --radius: 6px;
+  --radius-badge: 4px;
+  --radius-seg: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --font-ui: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+  --btn-fg: #ffffff;
+  --menu-shadow: 0 8px 28px rgb(22 22 22 / 0.14);
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --bg: #161616;
+  --bg-subtle: #262626;
+  --layer: #1f1f1f;
+  --border: #393939;
+  --border-strong: #525252;
+  --text: #f4f4f4;
+  --text-2: #c6c6c6;
+  --text-3: #a8a8a8;
+  --accent: #4589ff;
+  --accent-hover: #6ea6ff;
+  --accent-weak: #0f2036;
+  --ok: #42be65;
+  --ok-weak: #0e2a18;
+  --warn: #f1c21b;
+  --warn-weak: #2e2506;
+  --danger: #fa4d56;
+  --danger-weak: #2d0b0e;
+  --btn-fg: #161616;
+  --menu-shadow: 0 12px 32px rgb(0 0 0 / 0.55);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --bg: #161616;
+    --bg-subtle: #262626;
+    --layer: #1f1f1f;
+    --border: #393939;
+    --border-strong: #525252;
+    --text: #f4f4f4;
+    --text-2: #c6c6c6;
+    --text-3: #a8a8a8;
+    --accent: #4589ff;
+    --accent-hover: #6ea6ff;
+    --accent-weak: #0f2036;
+    --ok: #42be65;
+    --ok-weak: #0e2a18;
+    --warn: #f1c21b;
+    --warn-weak: #2e2506;
+    --danger: #fa4d56;
+    --danger-weak: #2d0b0e;
+    --btn-fg: #161616;
+    --menu-shadow: 0 12px 32px rgb(0 0 0 / 0.55);
+    color-scheme: dark;
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "asOf": "2026-12-09",
+  "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+  "currency": "USD",
+  "unit": "USD per 1,000,000 tokens (standard, global, ≤200K) unless noted",
+  "notes": [
+    "Gemini 3.8/3.7 Flash introductory input $0.75 through 2026-12-31; $1.50 from 2027-01-01.",
+    "Gemini 4 Carbon/Argon prices are the post-2026-12-01 list prices.",
+    "Cache write 1.25× for Gemini 4 Hydrogen/Neon is effective 2027-01-12; before that write = input.",
+    "Storage is USD per 1,000,000 token-hours for explicit caching. Implicit storage is free.",
+    "Priority, Flex, Batch, non-global, and >200K long-context SKUs are omitted. Pass --prices to override."
+  ],
+  "models": {
+    "gemini-4-hydrogen": {
+      "displayName": "Gemini 4 Hydrogen",
+      "inputPerMillion": "1.50",
+      "outputPerMillion": "7.50",
+      "cacheReadPerMillion": "0.075",
+      "cacheWritePerMillion": "1.50",
+      "cacheWriteFrom": "2027-01-12",
+      "cacheWritePerMillionAfter": "1.875",
+      "storagePerMillionTokenHours": null,
+      "storageVerified": false,
+      "verifiedOn": "",
+      "explicitSupported": false
+    },
+    "gemini-4-neon": {
+      "displayName": "Gemini 4 Neon",
+      "inputPerMillion": "3.00",
+      "outputPerMillion": "15.00",
+      "cacheReadPerMillion": "0.15",
+      "cacheWritePerMillion": "3.00",
+      "cacheWriteFrom": "2027-01-12",
+      "cacheWritePerMillionAfter": "3.75",
+      "storagePerMillionTokenHours": null,
+      "storageVerified": false,
+      "verifiedOn": "",
+      "explicitSupported": false
+    },
+    "gemini-4-carbon": {
+      "displayName": "Gemini 4 Carbon",
+      "inputPerMillion": "4.00",
+      "outputPerMillion": "20.00",
+      "cacheReadPerMillion": "0.20",
+      "cacheWritePerMillion": null,
+      "storagePerMillionTokenHours": null,
+      "storageVerified": false,
+      "verifiedOn": "",
+      "explicitSupported": false
+    },
+    "gemini-4-argon": {
+      "displayName": "Gemini 4 Argon",
+      "inputPerMillion": "4.00",
+      "outputPerMillion": "20.00",
+      "cacheReadPerMillion": "0.20",
+      "cacheWritePerMillion": null,
+      "storagePerMillionTokenHours": null,
+      "storageVerified": false,
+      "verifiedOn": "",
+      "explicitSupported": false
+    },
+    "gemini-3.8-flash": {
+      "displayName": "Gemini 3.8 Flash",
+      "inputPerMillion": "0.75",
+      "outputPerMillion": "3.75",
+      "cacheReadPerMillion": "0.075",
+      "cacheWritePerMillion": "0.75",
+      "storagePerMillionTokenHours": "1.00",
+      "storageVerified": false,
+      "verifiedOn": "",
+      "explicitSupported": true
+    },
+    "gemini-3.7-flash": {
+      "displayName": "Gemini 3.7 Flash",
+      "inputPerMillion": "0.75",
+      "outputPerMillion": "3.75",
+      "cacheReadPerMillion": "0.075",
+      "cacheWritePerMillion": "0.75",
+      "storagePerMillionTokenHours": "1.00",
+      "storageVerified": false,
+      "verifiedOn": "",
+      "explicitSupported": true
+    },
+    "gemini-3.6-flash": {
+      "displayName": "Gemini 3.6 Flash",
+      "inputPerMillion": "0.75",
+      "outputPerMillion": "3.75",
+      "cacheReadPerMillion": "0.075",
+      "cacheWritePerMillion": "0.75",
+      "storagePerMillionTokenHours": "1.00",
+      "storageVerified": false,
+      "verifiedOn": "",
+      "explicitSupported": true
+    },
+    "gemini-3.1-pro-preview": {
+      "displayName": "Gemini 3.1 Pro Preview",
+      "inputPerMillion": "2.00",
+      "outputPerMillion": "12.00",
+      "cacheReadPerMillion": "0.20",
+      "cacheWritePerMillion": "2.00",
+      "storagePerMillionTokenHours": "4.50",
+      "storageVerified": false,
+      "verifiedOn": "",
+      "explicitSupported": true
+    },
+    "gemini-3-flash-preview": {
+      "displayName": "Gemini 3.0 Flash Preview",
+      "inputPerMillion": "0.50",
+      "outputPerMillion": "3.00",
+      "cacheReadPerMillion": "0.05",
+      "cacheWritePerMillion": "0.50",
+      "storagePerMillionTokenHours": "1.00",
+      "storageVerified": false,
+      "verifiedOn": "",
+      "explicitSupported": true
+    },
+    "gemini-2.5-pro": {
+      "displayName": "Gemini 2.5 Pro",
+      "inputPerMillion": "1.25",
+      "outputPerMillion": "10.00",
+      "cacheReadPerMillion": "0.125",
+      "cacheWritePerMillion": "1.25",
+      "storagePerMillionTokenHours": "4.50",
+      "storageVerified": true,
+      "verifiedOn": "2026-12-09",
+      "explicitSupported": true
+    },
+    "gemini-2.5-flash": {
+      "displayName": "Gemini 2.5 Flash",
+      "inputPerMillion": "0.30",
+      "outputPerMillion": "2.50",
+      "cacheReadPerMillion": "0.03",
+      "cacheWritePerMillion": "0.30",
+      "storagePerMillionTokenHours": "1.00",
+      "storageVerified": true,
+      "verifiedOn": "2026-12-09",
+      "explicitSupported": true
+    },
+    "gemini-2.0-flash": {
+      "displayName": "Gemini 2.0 Flash",
+      "inputPerMillion": "0.10",
+      "outputPerMillion": "0.40",
+      "cacheReadPerMillion": "0.025",
+      "cacheWritePerMillion": "0.10",
+      "storagePerMillionTokenHours": "1.00",
+      "storageVerified": true,
+      "verifiedOn": "2026-12-09",
+      "explicitSupported": true
+    }
+  }
+}

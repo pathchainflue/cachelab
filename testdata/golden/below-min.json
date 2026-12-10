@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T12:00:00Z",
+  "tool": {
+    "name": "cachelab",
+    "version": "0.1.0"
+  },
+  "input": {
+    "requests": 2,
+    "model": "gemini-2.5-flash",
+    "mode": "structural",
+    "segmentOrder": "system-first"
+  },
+  "tokens": {
+    "source": "estimated",
+    "coefficient": 4,
+    "errorMarginPct": 15
+  },
+  "prefix": {
+    "stableTokens": 9,
+    "volatileTokens": 0,
+    "stableRatio": 1,
+    "basis": "segments"
+  },
+  "divergence": {
+    "diverged": false,
+    "kind": "below_min_tokens",
+    "path": "",
+    "offset": 0,
+    "offsetA": 0,
+    "offsetB": 0,
+    "offsetChars": 0,
+    "explanation": "Стабильный префикс 9 ток. короче порога 2048 для Gemini 2.5 Flash. Кэш не активируется."
+  },
+  "thresholds": {
+    "minimumTokens": 2048,
+    "passes": false
+  },
+  "cost": {
+    "currency": "USD",
+    "pricesAsOf": "2026-12-09",
+    "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+    "assumption": "префикс в выборке стабилен: hit rate ≈ 1; explicit-записей 720/мес, хранение 720 токено-часов",
+    "range": {
+      "worst": 0.03,
+      "best": 0.03
+    },
+    "explicitWrites": 720,
+    "scenarios": [
+      {
+        "name": "no-cache",
+        "monthlyUsd": 0.03
+      },
+      {
+        "name": "implicit",
+        "monthlyUsd": 0.03,
+        "assumedHitRate": 0.000
+      },
+      {
+        "name": "explicit",
+        "monthlyUsd": 0.04
+      }
+    ]
+  },
+  "explicitVerdict": {
+    "recommended": false,
+    "reason": "префикс короче порога активации: explicit не включится",
+    "breakEvenRequests": null
+  },
+  "warnings": [
+    "9 ±15% токенов стабильного префикса: ниже порога 2048, кэш может не активироваться"
+  ],
+  "formula": "explicit выгоден, если D·N·(1−h) > W + s·H/p",
+  "segments": [
+    {
+      "name": "contents[0]",
+      "path": "contents[0]",
+      "offset": 13,
+      "tokens": 9,
+      "stable": true
+    }
+  ],
+  "physicalOrder": [
+    "contents"
+  ]
+}

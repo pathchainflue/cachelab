@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T12:00:00Z",
+  "tool": {
+    "name": "cachelab",
+    "version": "0.1.0"
+  },
+  "input": {
+    "requests": 2,
+    "model": "gemini-3.8-flash",
+    "mode": "structural",
+    "segmentOrder": "system-first"
+  },
+  "tokens": {
+    "source": "estimated",
+    "coefficient": 4,
+    "errorMarginPct": 15
+  },
+  "prefix": {
+    "stableTokens": 7035,
+    "volatileTokens": 2311,
+    "stableRatio": 0.7527284399743206,
+    "basis": "segments"
+  },
+  "divergence": {
+    "diverged": true,
+    "kind": "volatile_literal_in_prefix",
+    "path": "systemInstruction.parts[0].text",
+    "offset": 28164,
+    "offsetA": 28164,
+    "offsetB": 28164,
+    "offsetChars": 28164,
+    "explanation": "В префиксе стоит текущая дата, ID или другой одноразовый литерал: он меняется между вызовами и обнуляет кэш."
+  },
+  "thresholds": {
+    "minimumTokens": 6144,
+    "passes": true
+  },
+  "cost": {
+    "currency": "USD",
+    "pricesAsOf": "2026-12-09",
+    "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+    "assumption": "каждый запрос: новый ключ (--volatile-every=request); h=0; explicit-записей 10000/мес, хранение 10000 токено-часов; нет подтверждённой цены хранения, explicit-стоимость не считается: укажите --prices",
+    "range": {
+      "worst": 70.10,
+      "best": 22.61
+    },
+    "explicitWrites": 10000,
+    "scenarios": [
+      {
+        "name": "no-cache",
+        "monthlyUsd": 70.10
+      },
+      {
+        "name": "implicit",
+        "monthlyUsd": 70.10,
+        "assumedHitRate": 0.000
+      }
+    ]
+  },
+  "explicitVerdict": {
+    "recommended": false,
+    "reason": "сначала почините префикс (volatile_literal_in_prefix). Explicit не спасёт: каждый уникальный ключ требует своей записи.",
+    "breakEvenRequests": null
+  },
+  "warnings": [
+    "7 035 ±15% токенов: около порога 6144, активация не гарантирована",
+    "в префиксе дата или ID: hit rate зависит от --volatile-every, не от доли стабильных токенов"
+  ],
+  "formula": "explicit выгоден, если D·N·(1−h) > W + s·H/p",
+  "segments": [
+    {
+      "name": "systemInstruction (stable)",
+      "path": "systemInstruction",
+      "offset": 21,
+      "tokens": 7035,
+      "stable": true
+    },
+    {
+      "name": "systemInstruction",
+      "path": "systemInstruction",
+      "offset": 28164,
+      "tokens": 1030,
+      "stable": false
+    },
+    {
+      "name": "tools",
+      "path": "tools",
+      "offset": 32291,
+      "tokens": 1060,
+      "stable": false
+    },
+    {
+      "name": "contents[0]",
+      "path": "contents[0]",
+      "offset": 36545,
+      "tokens": 29,
+      "stable": false
+    },
+    {
+      "name": "contents[1]",
+      "path": "contents[1]",
+      "offset": 36665,
+      "tokens": 22,
+      "stable": false
+    },
+    {
+      "name": "contents[2]",
+      "path": "contents[2]",
+      "offset": 36754,
+      "tokens": 24,
+      "stable": false
+    },
+    {
+      "name": "contents[3]",
+      "path": "contents[3]",
+      "offset": 36852,
+      "tokens": 24,
+      "stable": false
+    },
+    {
+      "name": "contents[4]",
+      "path": "contents[4]",
+      "offset": 36952,
+      "tokens": 26,
+      "stable": false
+    },
+    {
+      "name": "contents[5]",
+      "path": "contents[5]",
+      "offset": 37059,
+      "tokens": 17,
+      "stable": false
+    },
+    {
+      "name": "contents[6]",
+      "path": "contents[6]",
+      "offset": 37129,
+      "tokens": 21,
+      "stable": false
+    },
+    {
+      "name": "contents[7]",
+      "path": "contents[7]",
+      "offset": 37214,
+      "tokens": 20,
+      "stable": false
+    },
+    {
+      "name": "contents[8]",
+      "path": "contents[8]",
+      "offset": 37295,
+      "tokens": 17,
+      "stable": false
+    },
+    {
+      "name": "contents[9]",
+      "path": "contents[9]",
+      "offset": 37367,
+      "tokens": 21,
+      "stable": false
+    }
+  ],
+  "physicalOrder": [
+    "systemInstruction",
+    "tools",
+    "contents"
+  ]
+}

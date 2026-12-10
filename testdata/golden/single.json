@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T12:00:00Z",
+  "tool": {
+    "name": "cachelab",
+    "version": "0.1.0"
+  },
+  "input": {
+    "requests": 1,
+    "model": "gemini-4-hydrogen",
+    "mode": "structural",
+    "segmentOrder": "system-first"
+  },
+  "tokens": {
+    "source": "estimated",
+    "coefficient": 4,
+    "errorMarginPct": 15
+  },
+  "prefix": {
+    "stableTokens": 10,
+    "volatileTokens": 0,
+    "stableRatio": 1,
+    "basis": "segments"
+  },
+  "divergence": {
+    "diverged": false,
+    "kind": "insufficient_data",
+    "path": "",
+    "offset": 0,
+    "offsetA": 0,
+    "offsetB": 0,
+    "offsetChars": 0,
+    "explanation": "Один запрос: сравнивать не с чем. Стабильность префикса не подтверждена."
+  },
+  "thresholds": {
+    "minimumTokens": 4096,
+    "passes": false
+  },
+  "cost": {
+    "currency": "USD",
+    "pricesAsOf": "2026-12-09",
+    "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+    "assumption": "один запрос: денежные сценарии кэша не считаются, только no-cache как справка",
+    "scenarios": [
+      {
+        "name": "no-cache",
+        "monthlyUsd": 0.15
+      }
+    ]
+  },
+  "explicitVerdict": {
+    "recommended": false,
+    "reason": "explicit недоступен для этой модели: Gemini 4 family, только implicit (95% на попадании, без хранения)",
+    "breakEvenRequests": null,
+    "unavailable": true
+  },
+  "warnings": [
+    "10 ±15% токенов стабильного префикса: ниже порога 4096, кэш может не активироваться",
+    "один запрос: стабильность префикса ничем не подтверждена",
+    "explicit caching недоступен для этой модели (документация Gemini 4: implicit only)"
+  ],
+  "formula": "explicit выгоден, если D·N·(1−h) > W + s·H/p",
+  "segments": [
+    {
+      "name": "contents[0]",
+      "path": "contents[0]",
+      "offset": 13,
+      "tokens": 10,
+      "stable": true
+    }
+  ],
+  "physicalOrder": [
+    "contents"
+  ]
+}

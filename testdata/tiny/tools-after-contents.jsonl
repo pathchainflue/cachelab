@@ -1,0 +1,2 @@
+{"systemInstruction":{"parts":[{"text":"You are a support agent."}]},"tools":[{"functionDeclarations":[{"name":"lookup_order","parameters":{"type":"object","properties":{"id":{"type":"string"}}}}]}],"contents":[{"role":"user","parts":[{"text":"lookup 4412"}]}]}
+{"systemInstruction":{"parts":[{"text":"You are a support agent."}]},"contents":[{"role":"user","parts":[{"text":"lookup 4412"}]}],"tools":[{"functionDeclarations":[{"name":"lookup_order","parameters":{"type":"object","properties":{"id":{"type":"string"}}}}]}]}

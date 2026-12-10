@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T12:00:00Z",
+  "tool": {
+    "name": "cachelab",
+    "version": "0.1.0"
+  },
+  "input": {
+    "requests": 2,
+    "model": "gemini-3.8-flash",
+    "mode": "structural",
+    "segmentOrder": "system-first"
+  },
+  "tokens": {
+    "source": "estimated",
+    "coefficient": 4,
+    "errorMarginPct": 15
+  },
+  "prefix": {
+    "stableTokens": 9365,
+    "volatileTokens": 0,
+    "stableRatio": 1,
+    "basis": "segments"
+  },
+  "divergence": {
+    "diverged": false,
+    "kind": "append_only",
+    "path": "",
+    "offset": 0,
+    "offsetA": 0,
+    "offsetB": 0,
+    "offsetChars": 0,
+    "explanation": "Префикс стабилен, растёт только хвост contents."
+  },
+  "thresholds": {
+    "minimumTokens": 6144,
+    "passes": true
+  },
+  "cost": {
+    "currency": "USD",
+    "pricesAsOf": "2026-12-09",
+    "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+    "assumption": "префикс в выборке стабилен: hit rate ≈ 1; explicit-записей 720/мес, хранение 720 токено-часов; нет подтверждённой цены хранения, explicit-стоимость не считается: укажите --prices",
+    "range": {
+      "worst": 70.24,
+      "best": 7.02
+    },
+    "explicitWrites": 720,
+    "scenarios": [
+      {
+        "name": "no-cache",
+        "monthlyUsd": 70.24
+      },
+      {
+        "name": "implicit",
+        "monthlyUsd": 7.02,
+        "assumedHitRate": 1.000
+      }
+    ]
+  },
+  "explicitVerdict": {
+    "recommended": false,
+    "reason": "нет подтверждённой цены хранения, укажите --prices; вердикт не считаем",
+    "breakEvenRequests": null
+  },
+  "warnings": null,
+  "formula": "explicit выгоден, если D·N·(1−h) > W + s·H/p",
+  "segments": [
+    {
+      "name": "systemInstruction",
+      "path": "systemInstruction",
+      "offset": 21,
+      "tokens": 8063,
+      "stable": true
+    },
+    {
+      "name": "tools",
+      "path": "tools",
+      "offset": 32283,
+      "tokens": 1060,
+      "stable": true
+    },
+    {
+      "name": "contents[0]",
+      "path": "contents[0]",
+      "offset": 36537,
+      "tokens": 29,
+      "stable": true
+    },
+    {
+      "name": "contents[1]",
+      "path": "contents[1]",
+      "offset": 36657,
+      "tokens": 22,
+      "stable": true
+    },
+    {
+      "name": "contents[2]",
+      "path": "contents[2]",
+      "offset": 36746,
+      "tokens": 24,
+      "stable": true
+    },
+    {
+      "name": "contents[3]",
+      "path": "contents[3]",
+      "offset": 36844,
+      "tokens": 24,
+      "stable": true
+    },
+    {
+      "name": "contents[4]",
+      "path": "contents[4]",
+      "offset": 36944,
+      "tokens": 26,
+      "stable": true
+    },
+    {
+      "name": "contents[5]",
+      "path": "contents[5]",
+      "offset": 37051,
+      "tokens": 17,
+      "stable": true
+    },
+    {
+      "name": "contents[6]",
+      "path": "contents[6]",
+      "offset": 37121,
+      "tokens": 21,
+      "stable": true
+    },
+    {
+      "name": "contents[7]",
+      "path": "contents[7]",
+      "offset": 37206,
+      "tokens": 20,
+      "stable": true
+    },
+    {
+      "name": "contents[8]",
+      "path": "contents[8]",
+      "offset": 37287,
+      "tokens": 17,
+      "stable": true
+    },
+    {
+      "name": "contents[9]",
+      "path": "contents[9]",
+      "offset": 37359,
+      "tokens": 21,
+      "stable": true
+    },
+    {
+      "name": "contents[10]",
+      "path": "contents[10]",
+      "offset": 37447,
+      "tokens": 21,
+      "stable": true
+    }
+  ],
+  "physicalOrder": [
+    "systemInstruction",
+    "tools",
+    "contents"
+  ]
+}

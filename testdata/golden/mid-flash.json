@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T12:00:00Z",
+  "tool": {
+    "name": "cachelab",
+    "version": "0.1.0"
+  },
+  "input": {
+    "requests": 2,
+    "model": "gemini-3.8-flash",
+    "mode": "structural",
+    "segmentOrder": "system-first"
+  },
+  "tokens": {
+    "source": "estimated",
+    "coefficient": 4,
+    "errorMarginPct": 15
+  },
+  "prefix": {
+    "stableTokens": 9182,
+    "volatileTokens": 184,
+    "stableRatio": 0.9803544736280162,
+    "basis": "segments"
+  },
+  "divergence": {
+    "diverged": true,
+    "kind": "mid_conversation_system",
+    "path": "contents[2].parts[0].text",
+    "offset": 36779,
+    "offsetA": 36779,
+    "offsetB": 36779,
+    "offsetChars": 36779,
+    "explanation": "В середину истории вставлен system. Префикс contents сломан: попаданий не будет, пока system снова не окажется в хвосте (а в хвосте ему не место)."
+  },
+  "thresholds": {
+    "minimumTokens": 6144,
+    "passes": true
+  },
+  "cost": {
+    "currency": "USD",
+    "pricesAsOf": "2026-12-09",
+    "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+    "assumption": "префикс расходится (mid_conversation_system); частота не задана: принято request, h=0. Укажите --volatile-every, если ключ живёт дольше одного запроса; explicit-записей 10000/мес, хранение 10000 токено-часов; нет подтверждённой цены хранения, explicit-стоимость не считается: укажите --prices",
+    "range": {
+      "worst": 70.25,
+      "best": 8.27
+    },
+    "explicitWrites": 10000,
+    "scenarios": [
+      {
+        "name": "no-cache",
+        "monthlyUsd": 70.25
+      },
+      {
+        "name": "implicit",
+        "monthlyUsd": 70.25,
+        "assumedHitRate": 0.000
+      }
+    ]
+  },
+  "explicitVerdict": {
+    "recommended": false,
+    "reason": "сначала почините префикс (mid_conversation_system). Explicit не спасёт: каждый уникальный ключ требует своей записи.",
+    "breakEvenRequests": null
+  },
+  "warnings": [
+    "9 182 ±15% токенов стабильного префикса: с запасом выше порога 6144, но префикс всё равно сломан"
+  ],
+  "formula": "explicit выгоден, если D·N·(1−h) > W + s·H/p",
+  "segments": [
+    {
+      "name": "systemInstruction",
+      "path": "systemInstruction",
+      "offset": 21,
+      "tokens": 8063,
+      "stable": true
+    },
+    {
+      "name": "tools",
+      "path": "tools",
+      "offset": 32283,
+      "tokens": 1060,
+      "stable": true
+    },
+    {
+      "name": "contents[0]",
+      "path": "contents[0]",
+      "offset": 36537,
+      "tokens": 29,
+      "stable": true
+    },
+    {
+      "name": "contents[1]",
+      "path": "contents[1]",
+      "offset": 36657,
+      "tokens": 22,
+      "stable": true
+    },
+    {
+      "name": "contents[2] (stable)",
+      "path": "contents[2]",
+      "offset": 36746,
+      "tokens": 8,
+      "stable": true
+    },
+    {
+      "name": "contents[2]",
+      "path": "contents[2]",
+      "offset": 36779,
+      "tokens": 14,
+      "stable": false
+    },
+    {
+      "name": "contents[3]",
+      "path": "contents[3]",
+      "offset": 36837,
+      "tokens": 24,
+      "stable": false
+    },
+    {
+      "name": "contents[4]",
+      "path": "contents[4]",
+      "offset": 36935,
+      "tokens": 24,
+      "stable": false
+    },
+    {
+      "name": "contents[5]",
+      "path": "contents[5]",
+      "offset": 37035,
+      "tokens": 26,
+      "stable": false
+    },
+    {
+      "name": "contents[6]",
+      "path": "contents[6]",
+      "offset": 37142,
+      "tokens": 17,
+      "stable": false
+    },
+    {
+      "name": "contents[7]",
+      "path": "contents[7]",
+      "offset": 37212,
+      "tokens": 21,
+      "stable": false
+    },
+    {
+      "name": "contents[8]",
+      "path": "contents[8]",
+      "offset": 37297,
+      "tokens": 20,
+      "stable": false
+    },
+    {
+      "name": "contents[9]",
+      "path": "contents[9]",
+      "offset": 37378,
+      "tokens": 17,
+      "stable": false
+    },
+    {
+      "name": "contents[10]",
+      "path": "contents[10]",
+      "offset": 37450,
+      "tokens": 21,
+      "stable": false
+    }
+  ],
+  "physicalOrder": [
+    "systemInstruction",
+    "tools",
+    "contents"
+  ]
+}

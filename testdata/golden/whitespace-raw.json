@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-10T12:00:00Z",
+  "tool": {
+    "name": "cachelab",
+    "version": "0.1.0"
+  },
+  "input": {
+    "requests": 2,
+    "model": "gemini-4-hydrogen",
+    "mode": "raw",
+    "segmentOrder": "system-first"
+  },
+  "tokens": {
+    "source": "estimated",
+    "coefficient": 4,
+    "errorMarginPct": 15
+  },
+  "prefix": {
+    "stableTokens": 0,
+    "volatileTokens": 13,
+    "stableRatio": 0,
+    "basis": "bytes"
+  },
+  "divergence": {
+    "diverged": true,
+    "kind": "whitespace_only",
+    "path": "",
+    "offset": 1,
+    "offsetA": 1,
+    "offsetB": 1,
+    "offsetChars": 1,
+    "explanation": "Деревья совпадают, сырые байты нет: расхождение в пробелах, переводах строк или порядке сериализации, который structural игнорирует. Для кэша Gemini это промах: совпадение строго побайтовое."
+  },
+  "thresholds": {
+    "minimumTokens": 4096,
+    "passes": false
+  },
+  "cost": {
+    "currency": "USD",
+    "pricesAsOf": "2026-12-09",
+    "source": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+    "assumption": "префикс расходится (whitespace_only); частота не задана: принято request, h=0. Укажите --volatile-every, если ключ живёт дольше одного запроса; explicit-записей 10000/мес, хранение 10000 токено-часов",
+    "range": {
+      "worst": 0.20,
+      "best": 0.20
+    },
+    "explicitWrites": 10000,
+    "scenarios": [
+      {
+        "name": "no-cache",
+        "monthlyUsd": 0.20
+      },
+      {
+        "name": "implicit",
+        "monthlyUsd": 0.20,
+        "assumedHitRate": 0.000
+      }
+    ]
+  },
+  "explicitVerdict": {
+    "recommended": false,
+    "reason": "explicit недоступен для этой модели: Gemini 4 family, только implicit (95% на попадании, без хранения)",
+    "breakEvenRequests": null,
+    "unavailable": true
+  },
+  "warnings": [
+    "0 ±15% токенов стабильного префикса: ниже порога 4096, кэш может не активироваться",
+    "explicit caching недоступен для этой модели (документация Gemini 4: implicit only)"
+  ],
+  "formula": "explicit выгоден, если D·N·(1−h) > W + s·H/p",
+  "segments": [
+    {
+      "name": "contents[0]",
+      "path": "contents[0]",
+      "offset": 17,
+      "tokens": 13,
+      "stable": false
+    }
+  ],
+  "physicalOrder": [
+    "contents"
+  ]
+}

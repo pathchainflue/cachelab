@@ -1,0 +1,31 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24.x"
+      - name: vet
+        run: go vet ./...
+      - name: test
+        run: go test ./...
+      - name: build
+        env:
+          CGO_ENABLED: "0"
+        run: go build -o cachelab .
+      - name: size
+        run: |
+          bytes=$(wc -c < cachelab)
+          echo "binary $bytes bytes"
+          test "$bytes" -lt 20971520
+      - name: analyze fixtures
+        run: |
+          ./cachelab analyze testdata/mid-conversation-system.jsonl --json | tee /tmp/mid.json
+          python3 -c "import json,sys; r=json.load(open('/tmp/mid.json')); assert r['divergence']['diverged'] and r['divergence']['kind']=='mid_conversation_system'"
+          ./cachelab analyze testdata/append-only.jsonl | tee /tmp/append.txt
+          grep -q 'diverged=false' /tmp/append.txt
